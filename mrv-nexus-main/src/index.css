@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TACTICAL OPS MRV DASHBOARD - Design System
+   Dark military-grade interface with neon orange highlights
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core tactical theme - ultra dark */
+    --background: 215 25% 6%;
+    --foreground: 44 96% 85%;
+
+    /* Panel/card backgrounds - slightly lighter dark */
+    --card: 215 25% 8%;
+    --card-foreground: 44 96% 85%;
+
+    /* Popover/dropdown backgrounds */
+    --popover: 215 25% 10%;
+    --popover-foreground: 44 96% 85%;
+
+    /* Primary = Neon Orange tactical accent */
+    --primary: 22 100% 62%;
+    --primary-foreground: 215 25% 6%;
+
+    /* Secondary = Muted orange for less prominent elements */
+    --secondary: 215 25% 12%;
+    --secondary-foreground: 44 96% 75%;
+
+    /* Muted backgrounds and text */
+    --muted: 215 25% 10%;
+    --muted-foreground: 44 30% 55%;
+
+    /* Accent = Bright tactical green for success states */
+    --accent: 120 100% 50%;
+    --accent-foreground: 215 25% 6%;
+
+    /* Destructive = Red alert for failures */
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 44 96% 95%;
+
+    /* Borders and inputs - subtle tactical lines */
+    --border: 215 25% 15%;
+    --input: 215 25% 12%;
+    --ring: 22 100% 62%;
+
+    /* Sharp tactical styling */
+    --radius: 0.25rem;
+
+    /* Tactical gradients */
+    --gradient-tactical: linear-gradient(135deg, hsl(215 25% 8%), hsl(215 25% 12%));
+    --gradient-alert: linear-gradient(135deg, hsl(22 100% 62%), hsl(22 100% 72%));
+    --gradient-success: linear-gradient(135deg, hsl(120 100% 50%), hsl(120 100% 60%));
+
+    /* Tactical shadows */
+    --shadow-tactical: 0 4px 20px -2px hsl(22 100% 62% / 0.2);
+    --shadow-panel: 0 8px 32px -8px hsl(215 25% 0% / 0.8);
+
+    /* Animation timings */
+    --transition-tactical: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Tactical sidebar - deep dark panels */
+    --sidebar-background: 215 25% 4%;
+    --sidebar-foreground: 44 96% 85%;
+    --sidebar-primary: 22 100% 62%;
+    --sidebar-primary-foreground: 215 25% 6%;
+    --sidebar-accent: 215 25% 8%;
+    --sidebar-accent-foreground: 44 96% 85%;
+    --sidebar-border: 215 25% 12%;
+    --sidebar-ring: 22 100% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+  }
+
+  /* Tactical typography */
+  .font-tactical {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-weight: 500;
+  }
+
+  .font-tactical-bold {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* Tactical panel styling */
+  .panel-tactical {
+    @apply bg-card border border-border shadow-[0_8px_32px_-8px_hsl(215_25%_0%_/_0.8)] 
+           backdrop-blur-sm rounded-sm transition-all duration-200;
+  }
+
+  .panel-tactical:hover {
+    @apply shadow-[0_4px_20px_-2px_hsl(22_100%_62%_/_0.2)] border-primary/20;
+  }
+
+  /* Tactical button variants */
+  .btn-tactical {
+    @apply bg-gradient-to-r from-primary to-primary/90 text-primary-foreground 
+           border border-primary/30 hover:shadow-[0_4px_20px_-2px_hsl(22_100%_62%_/_0.2)]
+           transition-all duration-200 font-tactical;
+  }
+
+  .btn-tactical-ghost {
+    @apply bg-transparent border border-primary/30 text-primary hover:bg-primary/10
+           hover:shadow-[0_4px_20px_-2px_hsl(22_100%_62%_/_0.2)] transition-all duration-200;
+  }
+
+  /* Tactical input styling */
+  .input-tactical {
+    @apply bg-input border-border text-foreground placeholder:text-muted-foreground
+           focus:border-primary focus:ring-1 focus:ring-primary/20 font-mono;
+  }
+
+  /* Status indicators */
+  .status-active {
+    @apply text-accent bg-accent/10 border border-accent/30;
+  }
+
+  .status-warning {
+    @apply text-primary bg-primary/10 border border-primary/30;
+  }
+
+  .status-error {
+    @apply text-destructive bg-destructive/10 border border-destructive/30;
+  }
+
+  /* Tactical animations */
+  .animate-tactical-pulse {
+    animation: tactical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes tactical-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  .animate-tactical-glow {
+    animation: tactical-glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes tactical-glow {
+    from {
+      box-shadow: 0 0 5px hsl(22 100% 62% / 0.3);
+    }
+    to {
+      box-shadow: 0 0 20px hsl(22 100% 62% / 0.5), 0 0 30px hsl(22 100% 62% / 0.3);
+    }
+  }
+
+  /* Tactical Map Styling */
+  .tactical-map {
+    background: hsl(var(--background));
+  }
+
+  .tactical-map .leaflet-container {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  .tactical-map .leaflet-popup-content-wrapper {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-tactical);
+  }
+
+  .tactical-map .leaflet-popup-content {
+    color: hsl(var(--foreground));
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .tactical-map .leaflet-popup-tip {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .tactical-map .leaflet-control-container {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  .tactical-map .leaflet-control-zoom a {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .tactical-map .leaflet-control-zoom a:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .tactical-map .leaflet-control-attribution {
+    background: hsl(var(--card));
+    color: hsl(var(--muted-foreground));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .tactical-map .leaflet-control-attribution a {
+    color: hsl(var(--primary));
+  }
+}
